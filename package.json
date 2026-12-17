@@ -1,0 +1,32 @@
+{
+  "name": "ucp-pap-merchant-examples",
+  "version": "0.1.0",
+  "description": "Reference /.well-known/ucp (2026-08-25) and /.well-known/poppy.json (PAP 1.0) manifests, zero-dependency 16-rule validator CLI, and WooCommerce / Medusa v2 / custom store schemas for agentic commerce.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://frontvia.com/tools/ai-commerce-checker/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frontvia/ucp-pap-merchant-examples.git"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "universal-commerce-protocol",
+    "ucp",
+    "personal-agent-protocol",
+    "pap",
+    "poppy-json",
+    "agentic-commerce",
+    "ai-agents",
+    "ecommerce",
+    "woocommerce",
+    "medusa"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs --poppy well-known/poppy.json --ucp well-known/ucp.json --domain merchant.example.com",
+    "validate:self-test": "node scripts/validate.mjs --self-test",
+    "test": "npm run validate && npm run validate:self-test"
+  }
+}

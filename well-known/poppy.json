@@ -1,0 +1,19 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Aster Studio",
+    "domain": "merchant.example.com"
+  },
+  "auth": {
+    "scopes": {
+      "orders:read": "Read my order status"
+    }
+  },
+  "extensions": {
+    "ucp": [
+      {
+        "version": "1"
+      }
+    ]
+  }
+}

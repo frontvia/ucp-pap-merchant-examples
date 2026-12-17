@@ -1,0 +1,66 @@
+{
+  "ucp": {
+    "version": "2026-08-25"
+  },
+  "id": "chk_01J9Z8Q7M4K2R5V",
+  "status": "requires_escalation",
+  "currency": "USD",
+  "line_items": [
+    {
+      "id": "li_1",
+      "item": {
+        "id": "SKU-4029",
+        "title": "Precision Pour-Over Kettle, Matte Black (110V US)"
+      },
+      "quantity": 1,
+      "unit_price_cents": 8400
+    }
+  ],
+  "shipping_address": {
+    "country": "US",
+    "region": "WA",
+    "postal_code": "98101",
+    "city": "Seattle"
+  },
+  "shipping_method": "standard_tracked",
+  "totals": [
+    {
+      "type": "subtotal",
+      "amount": 8400
+    },
+    {
+      "type": "fulfillment",
+      "amount": 800
+    },
+    {
+      "type": "tax",
+      "amount": 500
+    },
+    {
+      "type": "total",
+      "amount": 9700
+    }
+  ],
+  "quote_snapshot": {
+    "quote_id": "qte_9948102a",
+    "immutable": true,
+    "locked_at": "2026-12-11T16:00:00Z",
+    "expires_at": "2026-12-11T16:30:00Z",
+    "ttl_seconds": 1800,
+    "totals_sha256": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+  },
+  "continue_url": "https://checkout.merchant.example.com/handoff/chk_01J9Z8Q7M4K2R5V?sig=hmac_sha256_placeholder",
+  "payment_boundary": {
+    "mode": "hosted_psp_escalation",
+    "pci_scope": "SAQ-A",
+    "raw_card_fields_accepted": false,
+    "psp_session_expires_at": "2026-12-11T16:30:00Z",
+    "order_commit_invariants": [
+      "raw_body_hmac_signature_within_5m_window",
+      "terminal_paid_status",
+      "checkout_session_id_match",
+      "tenant_merchant_id_match",
+      "currency_and_amount_cents_exact_match"
+    ]
+  }
+}

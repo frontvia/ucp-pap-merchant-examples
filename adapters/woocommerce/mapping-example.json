@@ -1,0 +1,104 @@
+{
+  "adapter": "woocommerce-rest-v3",
+  "system_of_record": "woocommerce",
+  "ucp_version": "2026-08-25",
+  "pap_version": "1.0",
+  "webhooks_subscribed": [
+    "product.created",
+    "product.updated",
+    "product.deleted",
+    "order.updated"
+  ],
+  "catalog_mapping": {
+    "woocommerce_variation": {
+      "parent_id": 1042,
+      "variation_id": 1048,
+      "sku": "SKU-4029",
+      "name": "Precision Pour-Over Kettle - Matte Black (110V US)",
+      "status": "publish",
+      "price": "84.00",
+      "currency": "USD",
+      "manage_stock": true,
+      "stock_quantity": 45,
+      "stock_status": "instock",
+      "backorders": "no",
+      "attributes": [
+        { "name": "Color", "option": "Matte Black" },
+        { "name": "Voltage", "option": "110V-120V US Plug" }
+      ],
+      "meta_data": [
+        { "key": "_frontvia_capacity_ml", "value": "900" },
+        { "key": "_frontvia_eligible_countries", "value": ["US", "CA"] },
+        { "key": "_frontvia_safety_buffer", "value": "2" }
+      ]
+    },
+    "inventory_formula": {
+      "stock_quantity": 45,
+      "safety_buffer": 2,
+      "active_soft_holds": 1,
+      "sellable_qty": 42,
+      "rule": "max(0, stock_quantity - safety_buffer - active_soft_holds)"
+    },
+    "ucp_catalog_item": {
+      "product_id": "wc_1042",
+      "variant_id": "wc_var_1048",
+      "sku": "SKU-4029",
+      "title": "Precision Pour-Over Kettle, Matte Black (110V US)",
+      "attributes": {
+        "color": "Matte Black",
+        "voltage": "110V-120V US Plug",
+        "capacity_ml": 900
+      },
+      "price_cents": 8400,
+      "currency": "USD",
+      "in_stock": true,
+      "sellable_qty": 42,
+      "eligible_countries": ["US", "CA"]
+    }
+  },
+  "order_writeback_mapping": {
+    "trigger": "psp_5_tuple_verified_webhook_or_active_poll",
+    "woocommerce_endpoint": "POST /wp-json/wc/v3/orders",
+    "deduplication_key": "meta_data._ucp_checkout_session_id",
+    "payload_example": {
+      "status": "processing",
+      "set_paid": true,
+      "currency": "USD",
+      "payment_method": "hosted_psp",
+      "payment_method_title": "Licensed PSP Hosted Checkout",
+      "transaction_id": "pi_3Q8xDemoPayment01",
+      "shipping": {
+        "first_name": "Alex",
+        "last_name": "Chen",
+        "address_1": "400 Pine St",
+        "city": "Seattle",
+        "state": "WA",
+        "postcode": "98101",
+        "country": "US"
+      },
+      "line_items": [
+        {
+          "product_id": 1042,
+          "variation_id": 1048,
+          "quantity": 1,
+          "subtotal": "84.00",
+          "total": "84.00"
+        }
+      ],
+      "shipping_lines": [
+        {
+          "method_id": "flat_rate",
+          "method_title": "Standard Tracked",
+          "total": "8.00"
+        }
+      ],
+      "meta_data": [
+        { "key": "_ucp_checkout_session_id", "value": "chk_01J9Z8Q7M4K2R5V" },
+        { "key": "_ucp_quote_id", "value": "qte_9948102a" },
+        { "key": "_ucp_idempotency_key", "value": "idem_550e8400-e29b-41d4-a716-446655440000" },
+        { "key": "_pap_buyer_sub", "value": "sub_buyer_8812f4" },
+        { "key": "_sales_channel", "value": "ucp_agentic" }
+      ]
+    }
+  }
+}
